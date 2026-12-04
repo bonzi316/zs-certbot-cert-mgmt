@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zs-certbot-cert-mgmt"
+version = "1.0.0"
+description = "Cross-platform CLI to issue GoDaddy DNS-01 wildcard certificates (via Certbot or EFF ACME) and deploy them to Zscaler ZPA Browser Access and PRA Portals."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+classifiers = [
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "requests>=2.31.0",
+    "cryptography>=42.0.0",
+    "acme>=2.9.0",
+    "josepy>=1.14.0",
+    "python-dotenv>=1.0.0",
+    "dnspython>=2.6.0",
+]
+
+[project.optional-dependencies]
+certbot = [
+    "certbot>=2.9.0; sys_platform != 'win32'",
+]
+dev = [
+    "pytest>=8.0.0",
+    "responses>=0.25.0",
+]
+
+[project.scripts]
+zs-certbot = "zs_certbot.cli:main"
+zs-certbot-godaddy-hook = "zs_certbot.godaddy_hook:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

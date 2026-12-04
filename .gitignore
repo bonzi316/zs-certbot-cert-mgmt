@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets & certificates
+.env
+.env*
+!.env.example
+certs/
+*.pem
+*.key
+*.crt
+*.pfx
+*.p12
+godaddy.ini
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
